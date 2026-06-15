@@ -8,7 +8,7 @@ A React date range picker implementation using @mui (v9).
 
 ## Preview
 
-![Screenshot](/screenshot.png?raw=true "Screenshot")
+![Example](/example.png?raw=true "Examplex")
 
 ## Usage
 
@@ -21,25 +21,29 @@ yarn add mui-v9-date-range-picker
 
 ## Basic example
 ```tsx
-import React from "react";
-import { DateRangePicker, DateRange } from "mui-v9-date-range-picker";
+import React from 'react';
+import { DateRangePicker } from 'mui-v9-date-range-picker';
+import type { DateRange } from 'mui-v9-date-range-picker';
+import Stack from '@mui/material/Stack';
+import Button from '@mui/material/Button';
 
-type Props = {}
+type Props = {};
 
-const App: React.FunctionComponent<Props> = props => {
+const App: React.FunctionComponent<Props> = (props) => {
   const [open, setOpen] = React.useState(false);
-  const [dateRange, setDateRange] = React.useState<DateRange>({});
+  const [_dateRange, setDateRange] = React.useState<DateRange>({});
 
   const toggle = () => setOpen(!open);
 
   return (
-    <DateRangePicker
-      open={open}
-      toggle={toggle}
-      onChange={(range) => setDateRange(range)}
-    />
+    <Stack sx={{ alignItems: "center" }}>
+      <Button onClick={toggle} variant="contained" color="inherit" fullWidth={true}>
+        Toggle the calendar
+      </Button>
+      <DateRangePicker open={open} toggle={toggle} onChange={(range) => setDateRange(range)} />
+    </Stack>
   );
-}
+};
 
 export default App;
 ```
@@ -70,7 +74,7 @@ interface DefinedRange {
 | `definedRanges`       | `DefinedRange[]`          | _optional_ | -                 | custom defined ranges to show in the list                             |
 | `closeOnClickOutside` | `boolean`                 | _optional_ | `true`            | defines if DateRangePicker will be closed when clicking outside of it |
 | `wrapperClassName`    | `object`                  | _optional_ | `undefined`       | defines additional wrapper style classes                              |
-| `locale`              | `Locale`  (from date-dns) | _optional_ | `undefined`       | defines locale to use (from date-fns package)                         |
+| `locale`              | `Locale`  (from date-fns) | _optional_ | `undefined`       | defines locale to use (from date-fns package)                         |
 
 ## Made possible by
 
