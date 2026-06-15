@@ -22,8 +22,7 @@ yarn add mui-v9-date-range-picker
 ## Basic example
 ```tsx
 import React from "react";
-import { DateRangePicker } from "mui-v9-date-range-picker";
-import type { DateRange } from "mui-v9-date-range-picker";
+import { DateRangePicker, DateRange } from "mui-v9-date-range-picker";
 
 type Props = {}
 
